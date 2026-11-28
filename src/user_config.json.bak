@@ -1,0 +1,15 @@
+{
+  "DESIGN_NAME": "tt_um_basuavronil",
+  "VERILOG_FILES": [
+    "dir::project.v",
+    "dir::sync_fifo.v"
+  ],
+  "DIE_AREA": "0 0 161.00 111.52",
+  "FP_DEF_TEMPLATE": "dir::../tt/tech/sky130A/def/tt_block_1x1_pg.def",
+  "VDD_PIN": "VPWR",
+  "GND_PIN": "VGND",
+  "RT_MAX_LAYER": "met4",
+  "RUN_KLAYOUT_DRC": true,
+  "CTS_SINK_CLUSTERING_SIZE": 10,
+  "RUN_POST_GRT_DESIGN_REPAIR": true
+}

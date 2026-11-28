@@ -100,3 +100,4 @@ async def test_fifo(dut):
 
     dut._log.info("Empty-read protection test PASSED")
     dut._log.info("ALL FIFO TESTS PASSED")
+
