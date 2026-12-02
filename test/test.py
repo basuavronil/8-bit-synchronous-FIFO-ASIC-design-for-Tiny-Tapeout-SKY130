@@ -1,7 +1,7 @@
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import RisingEdge, Timer
+from cocotb.triggers import FallingEdge, RisingEdge, Timer
 
 
 def get_status(dut):
@@ -15,8 +15,12 @@ def get_status(dut):
 
 
 async def tick(dut):
+    # Let the design capture on the rising edge, then return at the falling
+    # edge. Inputs are changed and outputs sampled half a cycle away from the
+    # rising edge, so the gate-level sim (unit cell delays + clock-tree
+    # buffers) neither captures new inputs early nor reads unsettled outputs.
     await RisingEdge(dut.clk)
-    await Timer(1, unit="ns")
+    await FallingEdge(dut.clk)
 
 
 @cocotb.test()
@@ -24,8 +28,10 @@ async def test_fifo(dut):
 
     dut._log.info("Starting FIFO verification")
 
-    # Start 100 MHz clock: 10 ns period
-    cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
+    # 10 MHz test clock: this is a functional test, and the gate-level sim's
+    # unit delays (1 ns per cell) need more than 10 ns to settle. Real 100 MHz
+    # timing is verified by static timing analysis during hardening.
+    cocotb.start_soon(Clock(dut.clk, 100, unit="ns").start())
 
     # Initialise inputs
     dut.ena.value = 1
