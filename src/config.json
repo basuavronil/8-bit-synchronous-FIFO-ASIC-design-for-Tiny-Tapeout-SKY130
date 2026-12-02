@@ -31,6 +31,19 @@
   "//": "https://tinytapeout.com/faq/#how-can-i-map-an-additional-external-clock-to-one-of-the-gpios",
   "CLOCK_PORT": "clk",
 
+  "//": "Max slew fix: estimated (pre-route) slews were clean but post-route ss-corner slews hit ~0.98ns",
+  "//": "(limit 0.75ns) on resizer fanout buffers. Use a larger repair margin, repair again after global",
+  "//": "routing, and keep weak drive-1 buffers and clkdlybuf4s* delay cells out of fanout buffering",
+  "//": "(the resizer was driving 10 loads with clkbuf_1 / clkdlybuf4s25_1).",
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+  "RUN_POST_GRT_DESIGN_REPAIR": 1,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+  "EXTRA_EXCLUDED_CELLS": ["sky130_fd_sc_hd__clkdlybuf4s*", "sky130_fd_sc_hd__clkbuf_1", "sky130_fd_sc_hd__buf_1"],
+
+  "//": "Max fanout fix: on this small die the H-tree's upper levels got no buffers, so the CTS root",
+  "//": "buffer drove 16 leaf buffers (limit 10). Force buffers along H-tree segments every 20um.",
+  "CTS_DISTANCE_BETWEEN_BUFFERS": 20,
+
   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
 
   "//": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
